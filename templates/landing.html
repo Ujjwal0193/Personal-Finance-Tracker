@@ -25,7 +25,7 @@
         <div class="hero-plus">+</div>
         <div class="hero-ctas">
             <a href="{{ url_for('register') }}" class="btn-primary btn-pill">Create free account</a>
-            <a href="#" class="btn-ghost btn-pill">See how it works</a>
+            <a href="#" class="btn-ghost btn-pill" id="open-demo-modal">See how it works</a>
         </div>
         <div class="dash-mock">
             <div class="dash-chrome">
@@ -97,5 +97,21 @@
         <a href="{{ url_for('register') }}" class="btn-primary">Create free account</a>
     </div>
 </section>
+
+<div class="video-modal-overlay" id="demo-modal" aria-hidden="true">
+    <div class="video-modal-box">
+        <button class="video-modal-close" id="close-demo-modal" aria-label="Close">&times;</button>
+        <div class="video-modal-embed">
+            <iframe id="demo-iframe"
+                src=""
+                data-src="https://www.youtube.com/embed/dQw4w9WgXcQ?enablejsapi=1"
+                title="Spendly demo"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</div>
 
 {% endblock %}

@@ -3,7 +3,7 @@ import os
 from flask import g
 from werkzeug.security import generate_password_hash
 
-DB_PATH = os.path.join(os.path.dirname(os.path.dirname(__file__)), "expenses.db")
+DB_PATH = os.path.join(os.path.dirname(os.path.dirname(__file__)), "spendly.db")
 
 
 def get_db():
@@ -33,14 +33,13 @@ def init_db():
         );
 
         CREATE TABLE IF NOT EXISTS expenses (
-            id         INTEGER PRIMARY KEY AUTOINCREMENT,
-            user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-            title      TEXT    NOT NULL,
-            amount     REAL    NOT NULL,
-            category   TEXT    NOT NULL,
-            date       TEXT    NOT NULL,
-            note       TEXT,
-            created_at TEXT    DEFAULT CURRENT_TIMESTAMP
+            id          INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id     INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            amount      REAL    NOT NULL,
+            category    TEXT    NOT NULL,
+            date        TEXT    NOT NULL,
+            description TEXT,
+            created_at  TEXT    DEFAULT CURRENT_TIMESTAMP
         );
     """)
     db.commit()
@@ -58,19 +57,22 @@ def seed_db():
 
     db.execute(
         "INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)",
-        ("Demo User", "demo@example.com", generate_password_hash("password123")),
+        ("Demo User", "demo@spendly.com", generate_password_hash("demo123")),
     )
     user_id = db.execute("SELECT last_insert_rowid()").fetchone()[0]
 
     expenses = [
-        (user_id, "Groceries",       1850.00, "Food",          "2026-06-01", "Weekly groceries"),
-        (user_id, "Metro card",       500.00, "Transport",     "2026-06-03", None),
-        (user_id, "Netflix",          649.00, "Entertainment", "2026-06-05", "Monthly subscription"),
-        (user_id, "Electricity bill", 1200.00, "Utilities",    "2026-06-07", None),
-        (user_id, "Dinner out",       780.00, "Food",          "2026-06-10", "Birthday dinner"),
+        (user_id, 1850.00, "Food",          "2026-06-01", "Weekly groceries"),
+        (user_id,  500.00, "Transport",     "2026-06-03", None),
+        (user_id,  649.00, "Entertainment", "2026-06-05", "Monthly subscription"),
+        (user_id, 1200.00, "Bills",         "2026-06-07", "Electricity bill"),
+        (user_id,  780.00, "Food",          "2026-06-10", "Birthday dinner"),
+        (user_id,  999.00, "Health",        "2026-06-11", "Pharmacy"),
+        (user_id, 2500.00, "Shopping",      "2026-06-12", "New shoes"),
+        (user_id,  300.00, "Other",         "2026-06-12", None),
     ]
     db.executemany(
-        "INSERT INTO expenses (user_id, title, amount, category, date, note) VALUES (?,?,?,?,?,?)",
+        "INSERT INTO expenses (user_id, amount, category, date, description) VALUES (?,?,?,?,?)",
         expenses,
     )
     db.commit()

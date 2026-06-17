@@ -1,6 +1,8 @@
 import os
-from flask import Flask, render_template
-from database.db import init_db, close_db, seed_db
+import sqlite3
+from flask import Flask, render_template, request, session, redirect, url_for
+from werkzeug.security import generate_password_hash
+from database.db import init_db, close_db, seed_db, create_user
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "dev-secret-change-in-prod")
@@ -20,9 +22,34 @@ def landing():
     return render_template("landing.html")
 
 
-@app.route("/register")
+@app.route("/register", methods=["GET", "POST"])
 def register():
-    return render_template("register.html")
+    if request.method == "GET":
+        return render_template("register.html")
+
+    name = request.form.get("name", "").strip()
+    email = request.form.get("email", "").strip()
+    password = request.form.get("password", "")
+    confirm_password = request.form.get("confirm_password", "")
+
+    if not name or not email or not password or not confirm_password:
+        return render_template("register.html", error="All fields are required")
+
+    if len(password) < 8:
+        return render_template("register.html", error="Password must be at least 8 characters")
+
+    if password != confirm_password:
+        return render_template("register.html", error="Passwords do not match")
+
+    password_hash = generate_password_hash(password)
+
+    try:
+        user_id = create_user(name, email, password_hash)
+    except sqlite3.IntegrityError:
+        return render_template("register.html", error="Email already registered")
+
+    session["user_id"] = user_id
+    return render_template("register.html", success=True)
 
 
 @app.route("/terms")

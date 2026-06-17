@@ -6,6 +6,6 @@ __pycache__/
 .env
 .DS_Store
 .claude/plans/
-expenses.db
-expenses.db-shm
-expenses.db-wal
+*.db
+*.db-shm
+*.db-wal

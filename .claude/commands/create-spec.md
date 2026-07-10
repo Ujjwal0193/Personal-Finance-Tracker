@@ -1,7 +1,7 @@
 ---
 description: Create a spec file and feature branch for the next Spendly step
 argument-hint: "Step number and feature name e.g. 2 registration"
-allowed-tools: Read, Write, Glob, Bash(git:*)
+allowed-tools: Read, WGlob,rite,  Bash(git:*)
 ---
 
 
@@ -129,4 +129,4 @@ Then tell the user:
 "Review the spec at `.claude/specs/<step_number>-<feature_slug>.md`
 then enter Plan Mode with Shift+Tab twice to begin implementation."
 
-Do not print the full spec in chat unless explicitly asked.
+Do not print the full spec in chat unless explicitly ask
